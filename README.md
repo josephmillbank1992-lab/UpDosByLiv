@@ -8,7 +8,7 @@ Three-page website for Livia’s bridal and occasion hairstyling and one-to-one 
 - Hairstyling: `dist/hairstyling.html`
 - Training: `dist/training.html`
 
-The home gallery rotates automatically in 3D. It respects reduced-motion preferences and has no arrow or pause controls. Current imagery comes from Livia’s supplied training graphic; original photos and reviews are pending.
+The home gallery rotates automatically in 3D. It respects reduced-motion preferences and has no arrow or pause controls. The site uses Livia’s supplied original hair and salon photographs, optimised as WebP files, alongside client and training testimonials.
 
 ## Editing and checking
 
