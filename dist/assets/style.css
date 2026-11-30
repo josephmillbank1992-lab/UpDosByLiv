@@ -40,3 +40,19 @@ header{max-width:none;background:var(--paper);padding:24px 6%;border:none}header
 .gallery-carousel[data-orbit="true"] .gallery-track{height:540px;perspective:none;transform-style:preserve-3d;isolation:auto}
 .gallery-carousel[data-orbit="true"] .hair-detail{left:50%;top:50%;height:290px;width:220px;transform-origin:50% 50%;backface-visibility:visible;will-change:transform;box-shadow:0 16px 28px #4b38232b;transition:none}
 @media(max-width:680px){.gallery-carousel[data-orbit="true"] .gallery-window{perspective:650px}.gallery-carousel[data-orbit="true"] .gallery-track{height:400px}.gallery-carousel[data-orbit="true"] .hair-detail{width:36vw;max-width:175px;height:220px;border-width:4px}}
+/* Client messages sit within the existing three pages. */
+.testimonials{padding:65px 6%;background:var(--paper)}
+.reviews-heading{text-align:center;max-width:850px;margin:0 auto 38px}
+.reviews-heading h2{font-size:clamp(2.6rem,4.2vw,3.6rem);margin-bottom:18px}
+.reviews-heading p{font-size:1rem;margin-bottom:0}
+.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1200px;margin:0 auto;align-items:start}
+.review-card{margin:0;padding:30px 28px;background:#eee5d7;border-top:1px solid #bba58e;min-width:0}
+.review-mark{display:block;font:3.4rem Georgia,serif;color:#8a725a;height:42px;line-height:1}
+.review-card blockquote{margin:0}
+.review-card blockquote p{font:1.08rem/1.8 Georgia,serif;color:var(--ink);margin:0 0 24px}
+.review-card figcaption{font:.875rem/1.6 Arial,sans-serif;color:#655344;overflow-wrap:anywhere}
+.review-links{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;margin-top:28px}
+.more-reviews{max-width:1200px;margin:28px auto 0;border-top:1px solid #c8b59f;border-bottom:1px solid #c8b59f;padding:18px 0}
+.more-reviews>summary{font:.95rem/1.6 Arial,sans-serif;justify-content:center;gap:18px}
+.more-reviews[open]>.review-grid{margin-top:24px;padding-bottom:10px}
+@media(max-width:900px){.review-grid{grid-template-columns:1fr}.review-card{padding:28px}.testimonials{padding:48px 7%}.reviews-heading{margin-bottom:28px}.reviews-heading h2{font-size:2.7rem}.reviews-heading h2 em{display:block;margin-top:8px}.review-card blockquote p{font-size:1.05rem}}

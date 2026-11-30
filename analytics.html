@@ -1,0 +1,37 @@
+<script>
+(() => {
+  const key = "website-analytics-opt-out";
+  let preference;
+  try { preference = localStorage.getItem(key); } catch { return; }
+
+  if (preference !== "true") {
+    window.va = window.va || function () {
+      (window.vaq = window.vaq || []).push(arguments);
+    };
+    const script = document.createElement("script");
+    script.src = "/_vercel/insights/script.js";
+    document.head.appendChild(script);
+  }
+
+  const control = document.createElement("details");
+  control.style.cssText = "margin:1rem;padding:.5rem;font-size:.875rem";
+  const label = document.createElement("summary");
+  label.textContent = "Website analytics";
+  const purpose = document.createElement("p");
+  purpose.textContent = "We use Vercel Web Analytics to count visits and improve this website without analytics cookies.";
+  const button = document.createElement("button");
+  button.type = "button";
+  const optedOut = preference === "true";
+  button.textContent = optedOut ? "Allow website analytics" : "Turn off website analytics";
+  button.addEventListener("click", () => {
+    try {
+      localStorage.setItem(key, String(!optedOut));
+      location.reload();
+    } catch {
+      purpose.textContent = "This browser could not save your analytics preference.";
+    }
+  });
+  control.append(label, purpose, button);
+  (document.querySelector("footer") || document.body).appendChild(control);
+})();
+</script>
