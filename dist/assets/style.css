@@ -84,3 +84,6 @@ header{max-width:none;background:var(--paper);padding:24px 6%;border:none}header
 .training-story{background:#f4efe8}
 @media(max-width:1000px){.bridal-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.training-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.training-photo-grid>img,.training-photo-grid>.photo-frame{height:360px}}
 @media(max-width:680px){.photo-story{padding:44px 7%}.bridal-photo-grid,.training-photo-grid{gap:10px}.bridal-photo-grid>img,.training-photo-grid>img,.training-photo-grid>.photo-frame{height:240px}.photo-story .section-top{display:block}.photo-story h2{font-size:2.6rem}.photo-story .section-top p{margin-top:22px}}
+
+/* Keep bridal faces and hairstyles visible as gallery cards widen. */
+.bridal-photo-grid>img{object-position:center top}
