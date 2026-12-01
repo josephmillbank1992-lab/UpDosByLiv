@@ -36,7 +36,7 @@ def photo(number, cls='', eager=False):
   return '<span class="photo-frame'+zoom+'">'+img+'</span>'
  return img
 def photo_strip(numbers, cls='', eager=False):
- return '<div class="original-strip '+cls+'">'+''.join(photo(n,eager=eager) for n in numbers)+'</div>'
+ return '<div class="original-strip '+cls+'">'+''.join('<div class="strip-item">'+photo(n,eager=eager)+'</div>' for n in numbers)+'</div>'
 
 def contact(title,txt,btn,href): return f'<section class="contact"><span class="eyebrow">LET’S CREATE SOMETHING BEAUTIFUL</span><h2>{title}</h2><p>{txt}</p>{button(btn,href)}</section>'
 analytics=(Path(__file__).resolve().parent/'analytics.html').read_text()
