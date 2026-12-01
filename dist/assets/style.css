@@ -71,3 +71,16 @@ header{max-width:none;background:var(--paper);padding:24px 6%;border:none}header
 .style-section .styles{align-self:start}
 @media(max-width:1000px){.original-hero .original-strip{height:370px}.originals-wide .original-strip{height:360px}.training-art.salon-art{height:440px}}
 @media(max-width:680px){.original-strip{gap:8px}.original-hero .original-strip{height:220px}.hero-art.original-hero{padding-bottom:28px}.originals-wide .original-strip{height:220px}.original-strip img{object-position:50% 42%}.training-art.salon-art{height:360px;padding:10px 10px 35px}.training-style-photo{height:360px;margin:24px 0 10px}}
+
+/* New bridal and student photography, December 2026. */
+.photo-frame{display:block;position:relative;overflow:hidden;min-width:0;min-height:0}
+.photo-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.25)}
+.photo-frame.deep-frame img{transform:scale(1.7)}
+.photo-story{padding:70px 7%}
+.bridal-photo-grid,.training-photo-grid{display:grid;gap:20px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.training-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bridal-photo-grid>img,.training-photo-grid>img,.training-photo-grid>.photo-frame{display:block;width:100%;height:380px;object-fit:cover;object-position:center}
+.training-photo-grid>img,.training-photo-grid>.photo-frame{height:420px}
+.training-story{background:#f4efe8}
+@media(max-width:1000px){.bridal-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.training-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.training-photo-grid>img,.training-photo-grid>.photo-frame{height:360px}}
+@media(max-width:680px){.photo-story{padding:44px 7%}.bridal-photo-grid,.training-photo-grid{gap:10px}.bridal-photo-grid>img,.training-photo-grid>img,.training-photo-grid>.photo-frame{height:240px}.photo-story .section-top{display:block}.photo-story h2{font-size:2.6rem}.photo-story .section-top p{margin-top:22px}}
