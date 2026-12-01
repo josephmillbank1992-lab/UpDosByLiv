@@ -113,3 +113,6 @@ main img[role="button"]:focus-visible{outline:3px solid #684c35;outline-offset:-
 .original-hero img[src$="style-16.webp"]{transform-origin:65% 50%}
 .originals-wide .original-strip img{transform:none}
 .originals-wide img[src$="style-05.webp"]{object-position:75% 42%}
+
+/* Lower the blonde Home updo so its crown stays inside the frame. */
+.original-hero img[src$="style-18.webp"]{object-position:50% 42%;transform-origin:50% 35%}
