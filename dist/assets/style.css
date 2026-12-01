@@ -106,9 +106,10 @@ main img[role="button"]:focus-visible{outline:3px solid #684c35;outline-offset:-
 
 .gallery-carousel .hair-detail img[role="button"]{pointer-events:auto}
 
-/* Close-up framing stays in place without tapping or hovering. */
+/* Centre the hairstyles at the original, wider framing. */
 .original-strip .strip-item{overflow:hidden;min-width:0;min-height:0}
 .original-strip .strip-item>.photo-frame{height:100%}
-.original-hero .original-strip img{transform:scale(1.65);transform-origin:50% 20%}
-.originals-wide .original-strip img{transform:scale(1.15);transform-origin:50% 43%}
-.originals-wide img[src$="style-05.webp"]{transform-origin:75% 43%}
+.original-hero .original-strip img{transform:scale(1.25);transform-origin:center;object-position:50% 55%}
+.original-hero img[src$="style-16.webp"]{transform-origin:65% 50%}
+.originals-wide .original-strip img{transform:none}
+.originals-wide img[src$="style-05.webp"]{object-position:75% 42%}
