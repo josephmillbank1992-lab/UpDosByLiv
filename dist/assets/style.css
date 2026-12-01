@@ -109,10 +109,12 @@ main img[role="button"]:focus-visible{outline:3px solid #684c35;outline-offset:-
 /* Centre the hairstyles at the original, wider framing. */
 .original-strip .strip-item{overflow:hidden;min-width:0;min-height:0}
 .original-strip .strip-item>.photo-frame{height:100%}
-.original-hero .original-strip img{transform:scale(1.25);transform-origin:center;object-position:50% 55%}
-.original-hero img[src$="style-16.webp"]{transform-origin:65% 50%}
 .originals-wide .original-strip img{transform:none}
 .originals-wide img[src$="style-05.webp"]{object-position:75% 42%}
 
 /* Lower the blonde Home updo so its crown stays inside the frame. */
-.original-hero img[src$="style-18.webp"]{object-position:50% 42%;transform-origin:50% 35%}
+
+/* Use Liv’s supplied crops in full, with no extra zoom or cropping. */
+.original-hero .original-strip{height:auto;width:min(100%,840px);margin-inline:auto;align-items:start}
+.original-hero .original-strip .strip-item>.photo-frame{height:auto}
+.original-hero .original-strip img{display:block;width:100%;height:auto;object-fit:contain;object-position:center;transform:none;transform-origin:center}
