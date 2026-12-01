@@ -37,3 +37,24 @@ if(gallery){
  document.addEventListener('visibilitychange',sync);
  sync();
 }
+
+// Tap or use the keyboard to inspect the original photograph.
+const viewer=document.querySelector('.photo-viewer');
+const viewerImage=viewer.querySelector('img');
+const zoomButton=viewer.querySelector('.photo-zoom');
+let photoTrigger=null;
+function setPhotoZoom(zoom){viewer.classList.toggle('is-zoomed',zoom);zoomButton.setAttribute('aria-pressed',String(zoom));zoomButton.textContent=zoom?'Zoom out':'Zoom in';}
+function openPhoto(photo){
+ photoTrigger=photo;setPhotoZoom(false);
+ viewerImage.src=photo.currentSrc||photo.src;viewerImage.alt=photo.alt;
+ viewer.querySelector('.photo-viewer-caption').textContent=photo.alt;
+ viewer.showModal();document.documentElement.classList.add('photo-viewer-open');
+}
+document.querySelectorAll('main img[role="button"]').forEach(photo=>{
+ photo.addEventListener('click',()=>openPhoto(photo));
+ photo.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openPhoto(photo);}});
+});
+viewer.querySelector('.photo-close').addEventListener('click',()=>viewer.close());
+zoomButton.addEventListener('click',()=>setPhotoZoom(!viewer.classList.contains('is-zoomed')));
+viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close();});
+viewer.addEventListener('close',()=>{document.documentElement.classList.remove('photo-viewer-open');viewerImage.removeAttribute('src');photoTrigger?.focus({preventScroll:true});});

@@ -87,3 +87,19 @@ header{max-width:none;background:var(--paper);padding:24px 6%;border:none}header
 
 /* Keep bridal faces and hairstyles visible as gallery cards widen. */
 .bridal-photo-grid>img{object-position:center top}
+
+/* Show more of the right-hand curls in the blonde occasion updo. */
+.originals-wide img[src$="style-05.webp"]{object-position:75% 42%}
+main img[role="button"]{cursor:zoom-in}
+main img[role="button"]:focus-visible{outline:3px solid #684c35;outline-offset:-4px}
+.photo-viewer-open{overflow:hidden}
+.photo-viewer{width:min(1100px,96vw);max-width:96vw;height:94dvh;max-height:94dvh;padding:18px;border:0;background:#f5f0e8;color:#3d3329;overflow:hidden}
+.photo-viewer::backdrop{background:rgba(25,20,16,.85)}
+.photo-viewer-tools{display:flex;justify-content:flex-end;gap:12px;margin-bottom:12px}
+.photo-viewer-tools button{font:inherit;padding:10px 16px;background:#3d3329;color:#fff;border:1px solid #3d3329;cursor:pointer;min-height:44px}
+.photo-viewer-canvas{height:calc(100% - 108px);overflow:auto;display:flex;align-items:center;justify-content:center;overscroll-behavior:contain}
+.photo-viewer-canvas img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transform:none}
+.photo-viewer.is-zoomed .photo-viewer-canvas{display:block}
+.photo-viewer.is-zoomed .photo-viewer-canvas img{max-width:none;max-height:none;width:auto;height:auto;margin:auto}
+.photo-viewer-caption{font-size:.9rem;text-align:center;margin:12px 0 0}
+@media(max-width:680px){.photo-viewer{padding:12px}.photo-viewer-caption{font-size:.8rem}}
