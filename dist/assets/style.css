@@ -103,3 +103,5 @@ main img[role="button"]:focus-visible{outline:3px solid #684c35;outline-offset:-
 .photo-viewer.is-zoomed .photo-viewer-canvas img{max-width:none;max-height:none;width:auto;height:auto;margin:auto}
 .photo-viewer-caption{font-size:.9rem;text-align:center;margin:12px 0 0}
 @media(max-width:680px){.photo-viewer{padding:12px}.photo-viewer-caption{font-size:.8rem}}
+
+.gallery-carousel .hair-detail img[role="button"]{pointer-events:auto}
