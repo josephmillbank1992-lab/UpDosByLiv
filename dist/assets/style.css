@@ -128,3 +128,9 @@ main img[role="button"]:focus-visible{outline:3px solid #684c35;outline-offset:-
 /* Match the mixed photo orientations to keep the whole bridal party visible. */
 .originals-wide .original-strip.bridal-strip{height:auto;grid-template-columns:minmax(0,738fr) minmax(0,2400fr) minmax(0,738fr);align-items:center}
 .originals-wide .bridal-strip img{height:auto;object-fit:contain;object-position:center}
+
+.about.about-with-portrait{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:center}
+.about .about-portrait{display:block;width:min(100%,280px);height:auto;justify-self:center}
+@media(max-width:680px){
+  .about.about-with-portrait{grid-template-columns:1fr;gap:24px}
+}
