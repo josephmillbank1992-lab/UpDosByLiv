@@ -1,4 +1,7 @@
 from pathlib import Path
+import json
+import re
+from xml.etree import ElementTree as ET
 from html.parser import HTMLParser
 root=Path('dist')
 class Check(HTMLParser):
@@ -17,8 +20,24 @@ for f in files:
   target=root/path.split('?',1)[0] if path else f
   assert target.exists(),(f,u)
   if anchor and target==f: assert anchor in p.ids,(f,u)
- assert 'noindex,nofollow' in f.read_text()
-print('PASS: three pages, one H1 each, all local links and anchors resolve, preview indexing disabled')
+ canonical='https://www.updosbylivx.co.uk/'+('' if f.name=='index.html' else f.name)
+ assert f'<link rel="canonical" href="{canonical}">' in f.read_text()
+ assert 'noindex' not in f.read_text().lower()
+print('PASS: three pages, one H1 each, all local links and anchors resolve, public canonical URLs and original links preserved')
 assert all(x in (root/'training.html').read_text() for x in ['£155','£230','£270','£350'])
 assert 'form.jotform.com/liviaabuckley14/updosbylivx-bridal-enquiries' in (root/'hairstyling.html').read_text()
 print('PASS: training prices and bridal enquiry destination match supplied details')
+
+base='https://www.updosbylivx.co.uk/'
+sitemap=ET.parse(root/'sitemap.xml')
+assert {x.text for x in sitemap.findall('.//{*}loc')} == {base, base+'hairstyling.html', base+'training.html'}
+assert (root/'robots.txt').read_text() == 'User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n'
+rule,=json.loads(Path('vercel.json').read_text())['headers']
+assert rule['source']=='/(.*)'
+assert rule['headers']==[{'key':'X-Robots-Tag','value':'noindex, nofollow'}]
+matcher,=rule['missing']
+assert matcher['type']=='host'
+assert re.fullmatch(matcher['value'],'www.updosbylivx.co.uk')
+assert not re.fullmatch(matcher['value'],'updosbylivx-preview.vercel.app')
+assert not re.fullmatch(matcher['value'],'wwwXupdosbylivxYcoZuk')
+print('PASS: branded sitemap and robots; preview hosts retain the noindex header')

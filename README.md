@@ -28,6 +28,6 @@ Commit both the sources and regenerated `dist` files. For local preview, run `py
 
 Import this repository into Vercel as **Other**, with output directory `dist`, no install command and no build command. The checked-in `vercel.json` applies those settings. Pushes to the connected production branch deploy automatically.
 
-This is a client-review site. Search indexing is disabled in page metadata and response headers. Remove these restrictions when the finished site is approved for launch.
+The live site is canonical at https://www.updosbylivx.co.uk/. Only that hostname is exempt from the noindex response header, so Vercel preview and default addresses stay out of search. The build also generates robots.txt and a sitemap for the three public pages.
 
 The bundled Italianno font includes its SIL Open Font License in `dist/assets/italianno-license.txt`.

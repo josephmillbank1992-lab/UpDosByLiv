@@ -12,6 +12,12 @@
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow"
         }
+      ],
+      "missing": [
+        {
+          "type": "host",
+          "value": "www\\.updosbylivx\\.co\\.uk"
+        }
       ]
     }
   ]
